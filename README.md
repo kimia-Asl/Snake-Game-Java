@@ -10,6 +10,10 @@ The player controls a snake that moves around the game board, collects food, and
 
 The objective is to achieve the highest possible score without hitting the walls or colliding with the snake's own body.
 
+## 📸 Screenshot
+
+![Snake Game Screenshot](screenshots/snake-game.jpg)
+
 ## ✨ Features
 
 - Graphical User Interface built with Java Swing
