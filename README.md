@@ -1,26 +1,123 @@
-<img width="1005" height="1247" alt="snake-game" src="https://github.com/user-attachments/assets/2e7b67c6-d16c-4e28-bd19-5c058687a39a" />
-# Snake-Game-Java
+# 🐍 Snake Game - Java
 
-A refactored, Java 11-compatible terminal-based **Snake Game** built with clean object-oriented design and organized under the `snake` package.
+A classic Snake game developed in Java using the Swing GUI framework.
 
-## Features
+The project demonstrates object-oriented programming principles, game logic, event handling, keyboard interaction, and graphical user interface development.
 
-- **Clean Package Architecture**: Modular classes (`Main`, `GamePanel`, `Snake`, `Food`, `Point`) under `src/snake/`.
-- **Java 11 Compatible**: Uses standard Java 11 syntax without preview/newer-JDK-only constructs.
-- **Direction & Collision Logic**: Prevents direct 180-degree reversals (`U`/`D`, `L`/`R`) and detects wall and self-collisions.
-- **Safe Food Spawning**: Chooses food coordinates only from unoccupied grid cells using `ThreadLocalRandom`.
-- **Proper Value Semantics**: `Point` overrides `equals`, `hashCode`, and `toString` for reliable `List.contains` and collision checks.
+## 🎮 Gameplay
 
-## Project Structure
+The player controls a snake that moves around the game board, collects food, and grows in length.
+
+The objective is to achieve the highest possible score without hitting the walls or colliding with the snake's own body.
+
+## ✨ Features
+
+- Graphical User Interface built with Java Swing
+- Real-time snake movement
+- Keyboard controls using Arrow Keys and WASD
+- Random food generation
+- Snake growth after eating food
+- Collision detection with walls and the snake's body
+- Dynamic scoring system
+- Game Over screen
+- Restart functionality
+- Win condition when the board is completely filled
+
+## 🛠️ Technologies
+
+- Java
+- Java Swing
+- Java AWT
+- Object-Oriented Programming (OOP)
+- Java Collections Framework
+
+## 📁 Project Structure
 
 ```text
 Snake-Game-Java/
+│
+├── src/
+│   └── snake/
+│       ├── Main.java
+│       ├── BoardPanel.java
+│       ├── GamePanel.java
+│       ├── Snake.java
+│       ├── Food.java
+│       └── Point.java
+│
 ├── .gitignore
-├── README.md
-└── src/
-    └── snake/
-        ├── Food.java
-        ├── GamePanel.java
-        ├── Main.java
-        ├── Point.java
-        └── Snake.java
+└── README.md
+```
+
+## 🎯 Controls
+
+| Key | Action |
+|---|---|
+| ↑ | Move Up |
+| ↓ | Move Down |
+| ← | Move Left |
+| → | Move Right |
+| W | Move Up |
+| S | Move Down |
+| A | Move Left |
+| D | Move Right |
+| Space | Restart after Game Over |
+
+## 🚀 Getting Started
+
+### Prerequisites
+
+- Java Development Kit (JDK 8 or later)
+- A Java-compatible terminal or IDE
+
+### Clone the Repository
+
+```bash
+git clone https://github.com/kimia-Asl/Snake-Game-Java.git
+cd Snake-Game-Java
+```
+
+### Compile the Project
+
+```bash
+mkdir -p out
+javac -d out src/snake/*.java
+```
+
+### Run the Game
+
+```bash
+java -cp out snake.Main
+```
+
+## 🧠 Concepts Demonstrated
+
+- Object-Oriented Programming
+- Classes and Objects
+- Encapsulation
+- Separation of Responsibilities
+- Event Handling
+- GUI Development with Swing
+- Game Loops and Timers
+- Collision Detection
+- Random Number Generation
+- Java Collections
+
+## 📌 Future Improvements
+
+- Difficulty levels
+- High score tracking
+- Sound effects
+- Pause and resume functionality
+- Improved animations
+- Customizable game themes
+
+## 👩‍💻 Author
+
+**Kimia Asl**
+
+GitHub: [@kimia-Asl](https://github.com/kimia-Asl)
+
+---
+
+If you enjoyed this project, feel free to explore the repository!

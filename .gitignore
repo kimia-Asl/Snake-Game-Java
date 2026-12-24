@@ -1,5 +1,20 @@
-out/
+# Java compiled files
 *.class
+
+# Build output
+out/
+build/
+target/
+
+# IDE files
+.idea/
+*.iml
+.project
+.classpath
+.settings/
+
+# macOS
 .DS_Store
-__MACOSX/
-._*
+
+# Logs
+*.log
