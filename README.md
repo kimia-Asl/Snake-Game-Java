@@ -1,3 +1,4 @@
+<img width="1005" height="1247" alt="snake-game" src="https://github.com/user-attachments/assets/2e7b67c6-d16c-4e28-bd19-5c058687a39a" />
 # Snake-Game-Java
 
 A refactored, Java 11-compatible terminal-based **Snake Game** built with clean object-oriented design and organized under the `snake` package.
