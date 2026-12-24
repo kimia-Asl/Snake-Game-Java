@@ -1,32 +1,65 @@
 package snake;
 
-import java.util.Scanner;
+import javax.swing.*;
+import java.awt.*;
 
 public class Main {
     private static final int BOARD_WIDTH = 20;
     private static final int BOARD_HEIGHT = 20;
 
     public static void main(String[] args) {
-        Snake snake = new Snake(5, 5, 3);
-        Food food = new Food(BOARD_WIDTH, BOARD_HEIGHT, snake.getBody());
-        GamePanel game = new GamePanel(BOARD_WIDTH, BOARD_HEIGHT, snake, food);
+        SwingUtilities.invokeLater(Main::createWindow);
+    }
 
-        try (Scanner scanner = new Scanner(System.in)) {
-            while (!game.isGameOver()) {
-                System.out.println("Current head: " + snake.getHead());
-                System.out.println("Food at: " + food.getLocation());
+    private static void createWindow() {
+        GamePanel game = new GamePanel(BOARD_WIDTH, BOARD_HEIGHT);
+        BoardPanel board = new BoardPanel(game);
 
-                System.out.print("Enter direction (U/D/L/R): ");
-                String input = scanner.nextLine().trim().toUpperCase();
+        JFrame frame = new JFrame("Snake Game");
+        frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        frame.setResizable(false);
+        frame.getContentPane().setBackground(new Color(15, 20, 30));
+        frame.setLayout(new BorderLayout());
 
-                if (!input.isEmpty()) {
-                    snake.setDirection(input.charAt(0));
+        JLabel title = new JLabel("S N A K E", SwingConstants.CENTER);
+        title.setFont(new Font("Arial", Font.BOLD, 25));
+        title.setForeground(new Color(120, 255, 150));
+        title.setBorder(BorderFactory.createEmptyBorder(15, 0, 10, 0));
+
+        JLabel scoreLabel = new JLabel("Score: 0", SwingConstants.CENTER);
+        scoreLabel.setFont(new Font("Arial", Font.BOLD, 18));
+        scoreLabel.setForeground(Color.WHITE);
+        scoreLabel.setBorder(BorderFactory.createEmptyBorder(10, 0, 15, 0));
+
+        frame.add(title, BorderLayout.NORTH);
+        frame.add(board, BorderLayout.CENTER);
+        frame.add(scoreLabel, BorderLayout.SOUTH);
+
+        Timer timer = new Timer(120, e -> {
+            game.update();
+            scoreLabel.setText("Score: " + game.getScore());
+            board.repaint();
+        });
+
+        board.getInputMap(JComponent.WHEN_IN_FOCUSED_WINDOW)
+            .put(KeyStroke.getKeyStroke("SPACE"), "restart");
+
+        board.getActionMap().put("restart", new AbstractAction() {
+            @Override
+            public void actionPerformed(java.awt.event.ActionEvent e) {
+                if (game.isGameOver() || game.isWon()) {
+                    game.reset();
+                    scoreLabel.setText("Score: 0");
+                    board.repaint();
                 }
-
-                game.update();
             }
-        }
+        });
 
-        System.out.println("Game Over!");
+        frame.pack();
+        frame.setLocationRelativeTo(null);
+        frame.setVisible(true);
+
+        board.requestFocusInWindow();
+        timer.start();
     }
 }

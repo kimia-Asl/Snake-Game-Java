@@ -1,76 +1,58 @@
 package snake;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 
 public class Snake {
-    private final List<Point> body;
-    private char direction;
-    private boolean ateFood = false;
+    private final List<Point> body = new ArrayList<>();
+    private char direction = 'R';
 
-    public Snake(int startX, int startY, int length) {
-        body = new ArrayList<>();
+    public Snake(int x, int y, int length) {
         for (int i = 0; i < length; i++) {
-            body.add(new Point(startX - i, startY));
+            body.add(new Point(x - i, y));
         }
-        this.direction = 'R';
     }
 
     public List<Point> getBody() {
-        return body;
+        return Collections.unmodifiableList(body);
     }
 
     public Point getHead() {
         return body.get(0);
     }
 
-    public void setDirection(char newDirection) {
-        if (isOppositeDirection(this.direction, newDirection)) {
-            return;
-        }
-        if (newDirection == 'U' || newDirection == 'D' || newDirection == 'L' || newDirection == 'R') {
-            this.direction = newDirection;
-        }
-    }
-
-    private boolean isOppositeDirection(char current, char next) {
-        return (current == 'U' && next == 'D') ||
-               (current == 'D' && next == 'U') ||
-               (current == 'L' && next == 'R') ||
-               (current == 'R' && next == 'L');
-    }
-
-    public void move() {
+    public Point getNextHead() {
         Point head = getHead();
         int x = head.getX();
         int y = head.getY();
 
         switch (direction) {
-            case 'U':
-                y--;
-                break;
-            case 'D':
-                y++;
-                break;
-            case 'L':
-                x--;
-                break;
-            case 'R':
-                x++;
-                break;
-            default:
-                break;
+            case 'U': y--; break;
+            case 'D': y++; break;
+            case 'L': x--; break;
+            case 'R': x++; break;
         }
 
-        body.add(0, new Point(x, y));
-        if (!ateFood) {
-            body.remove(body.size() - 1);
-        } else {
-            ateFood = false;
-        }
+        return new Point(x, y);
     }
 
-    public void setAteFood(boolean ate) {
-        this.ateFood = ate;
+    public void setDirection(char newDirection) {
+        if ((direction == 'U' && newDirection == 'D') ||
+            (direction == 'D' && newDirection == 'U') ||
+            (direction == 'L' && newDirection == 'R') ||
+            (direction == 'R' && newDirection == 'L')) {
+            return;
+        }
+
+        direction = newDirection;
+    }
+
+    public void move(boolean grow) {
+        body.add(0, getNextHead());
+
+        if (!grow) {
+            body.remove(body.size() - 1);
+        }
     }
 }
